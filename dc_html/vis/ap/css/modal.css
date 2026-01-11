@@ -1,0 +1,336 @@
+/**
+ * VIS现代化模态框组件样式 - 深色主题
+ * 文件路径: dc_html/vis/ap/css/modal.css
+ * 说明: 替代传统的alert()和confirm()，支持中间模态框和右侧抽屉
+ */
+
+/* 模态框遮罩层 */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+}
+
+/* 中间模态框容器 - 深色主题 */
+.modal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: var(--bg-card, #1b1f26);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    max-width: 90%;
+    width: 480px;
+    max-height: 90vh;
+    overflow: auto;
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal-container {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* 抽屉式模态框容器 - 深色主题 */
+.modal-drawer {
+    position: absolute;
+    top: 0;
+    right: -600px;
+    width: 600px;
+    max-width: 90vw;
+    height: 100%;
+    background: var(--bg-card, #1b1f26);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -2px 0 20px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    transition: right 0.3s ease;
+}
+
+.modal-overlay.active .modal-drawer {
+    right: 0;
+}
+
+/* 模态框头部 - 深色主题 */
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color, #2b303b);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    background: var(--bg-card, #1b1f26);
+    z-index: 1;
+}
+
+.modal-drawer .modal-header {
+    padding: 24px;
+}
+
+.modal-icon {
+    font-size: 24px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.modal-icon.info { color: #60a5fa; }
+.modal-icon.success { color: #34d399; }
+.modal-icon.warning { color: #fbbf24; }
+.modal-icon.error { color: #f87171; }
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-main, #eff2f5);
+    margin: 0;
+    flex: 1;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted, #626a78);
+    cursor: pointer;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    background: var(--bg-hover, #252a33);
+    color: var(--text-main, #eff2f5);
+}
+
+/* 模态框内容 - 深色主题 */
+.modal-body {
+    padding: 24px;
+    color: var(--text-sub, #9ca3af);
+    line-height: 1.6;
+}
+
+.modal-drawer .modal-body {
+    padding: 24px;
+    min-height: calc(100vh - 160px);
+}
+
+.modal-body p {
+    margin: 0;
+}
+
+/* 模态框底部 - 深色主题 */
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color, #2b303b);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-card, #1b1f26);
+}
+
+.modal-drawer .modal-footer {
+    padding: 20px 24px;
+}
+
+/* 模态框按钮 - 深色主题优化 */
+.modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 80px;
+}
+
+.modal-btn-primary {
+    background: var(--primary, #ff6b4a);
+    color: #ffffff;
+}
+
+.modal-btn-primary:hover {
+    background: var(--primary-hover, #e85a3a);
+    box-shadow: 0 4px 12px rgba(255, 107, 74, 0.3);
+}
+
+.modal-btn-success {
+    background: #10b981;
+    color: #ffffff;
+}
+
+.modal-btn-success:hover {
+    background: #059669;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.modal-btn-danger {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.modal-btn-danger:hover {
+    background: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.modal-btn-secondary {
+    background: var(--bg-hover, #252a33);
+    color: var(--text-main, #eff2f5);
+    border: 1px solid var(--border-color, #2b303b);
+}
+
+.modal-btn-secondary:hover {
+    background: #2e3440;
+    border-color: var(--border-focus, #4e5666);
+}
+
+/* 自定义模态框内容 */
+.modal-custom-content {
+    padding: 0;
+}
+
+.modal-custom-content .modal-body {
+    padding: 0;
+}
+
+/* 表单模态框样式 - 深色主题 */
+.modal-form-group {
+    margin-bottom: 16px;
+}
+
+.modal-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.modal-form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-main, #eff2f5);
+    font-size: 14px;
+}
+
+.modal-form-control,
+.modal-form-control:not([type]),
+input.modal-form-control,
+select.modal-form-control,
+textarea.modal-form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color, #2b303b);
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.2s;
+    box-sizing: border-box;
+    background: var(--bg-input, #0e1014);
+    color: var(--text-main, #eff2f5);
+}
+
+.modal-form-control:focus,
+input.modal-form-control:focus,
+select.modal-form-control:focus,
+textarea.modal-form-control:focus {
+    outline: none;
+    border-color: var(--primary, #ff6b4a);
+    box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.15);
+}
+
+.modal-form-control::placeholder {
+    color: var(--text-muted, #626a78);
+}
+
+/* Select 下拉选择框特殊处理 */
+select.modal-form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239ca3af' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+select.modal-form-control option {
+    background: var(--bg-card, #1b1f26);
+    color: var(--text-main, #eff2f5);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .modal-container {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    .modal-drawer {
+        width: 100%;
+        max-width: 100%;
+        right: -100%;
+    }
+
+    .modal-header {
+        padding: 16px;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-footer {
+        padding: 12px 16px;
+        flex-direction: column-reverse;
+    }
+
+    .modal-btn {
+        width: 100%;
+    }
+}
+
+/* 加载动画 */
+.modal-loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: modal-spin 0.6s linear infinite;
+    margin-right: 8px;
+}
+
+@keyframes modal-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Video Player in Modal - 深色主题优化 */
+.video-player {
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    border-radius: 8px;
+    outline: none;
+}
